@@ -1,5 +1,5 @@
 {
-  "version": "20261001190203",
+  "version": "20261219232632",
   "files": [
     {
       "path": "boot.py",
@@ -59,7 +59,7 @@
     },
     {
       "path": "tds.py",
-      "sha256": "fefcb8203bcba83a3a75343cac6023fd8c25b268832f1b3e8bf5c90851526438"
+      "sha256": "5947299958746400bc7812bded1c6695415a6f48907ce157bd794b235bf9ed7f"
     },
     {
       "path": "threadsafe_context.py",
@@ -83,7 +83,7 @@
     },
     {
       "path": "web.py",
-      "sha256": "49872c2366d96b5783639f68ae3ebcb93e7be2e24d4aff37a840754ae1b56934"
+      "sha256": "6d205d2ed26fca69245761ffa5e9ef79d08883ab39436079109cdef95b48b6b9"
     },
     {
       "path": "wifi.py",
