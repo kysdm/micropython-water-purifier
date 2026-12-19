@@ -13,6 +13,7 @@ _last_valid_pure_tds = None
 _last_valid_pure_tick = 0
 _last_valid_waste_tds = None
 _last_valid_waste_tick = 0
+_latest_temperatures = (None, None)
 
 # TDS 错误日志限流（避免传感器故障时每秒刷屏）
 ERROR_LOG_INTERVAL_MS = 60000
@@ -129,6 +130,10 @@ def get_tds_and_temperature_sync():
         _last_valid_waste_tds = tds2
         _last_valid_waste_tick = time.ticks_ms()
 
+    # 保留两路原始温度，避免 Web 将读取失败的占位值显示为真实温度。
+    global _latest_temperatures
+    _latest_temperatures = (temp1, temp2)
+
     # 使用默认值填充可能解析失败的情况
     tds1 = tds1 if tds1 is not None else default_tds1
     temp1 = temp1 if temp1 is not None else default_temp1
@@ -138,6 +143,11 @@ def get_tds_and_temperature_sync():
     # 计算平均温度并四舍五入
     average_temperature = round((temp1 + temp2) / 2)
     return tds1, tds2, average_temperature
+
+
+def get_latest_temperatures():
+    """返回最近一次采样的纯水、废水温度，未读取或读取失败的通道为 None。"""
+    return _latest_temperatures
 
 
 def get_recent_pure_tds(max_age_ms=RECENT_TDS_MAX_AGE_MS):

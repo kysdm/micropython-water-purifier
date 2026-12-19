@@ -6,6 +6,7 @@ import log
 import config
 import ota
 import cartridge_usage_time
+from tds import get_latest_temperatures
 
 
 ADDRESS = "0.0.0.0"
@@ -484,6 +485,9 @@ async def handle_request(reader, writer):
                 html += "<table border='1' cellspacing='0' cellpadding='4'>"
                 for item in log.get_state().split("|"):
                     name, _, value = item.partition(":")
+                    html += f"<tr><td>{name}</td><td>{value}</td></tr>"
+                for name, temp in zip(("纯水温度", "废水温度"), get_latest_temperatures()):
+                    value = "暂无数据" if temp is None else f"{temp:.1f} °C"
                     html += f"<tr><td>{name}</td><td>{value}</td></tr>"
                 html += "</table>"
                 html += "<h2>滤芯使用时间（单位：天）</h2>"
